@@ -73,8 +73,31 @@
       <p class="mp-footer-games"><a href="{{ base_path }}/game/">{{ t('games.footer_link') }}</a></p>
     </div>
   </footer>
+  <button class="mp-wechat-float" type="button" data-wechat-open aria-haspopup="dialog" aria-controls="mp-wechat-dialog">微信</button>
+  <dialog class="mp-wechat-dialog" id="mp-wechat-dialog" aria-labelledby="mp-wechat-title">
+    <button class="mp-wechat-close" type="button" data-wechat-close aria-label="关闭">×</button>
+    <p class="mp-wechat-kicker">资源交流 · 合作联系</p>
+    <h2 id="mp-wechat-title">扫码添加微信</h2>
+    <p>微信号：乘风（小怪不懂经典）</p>
+    <img src="{{ asset_base }}/static/wechat-qr.png" alt="微信二维码：乘风（小怪不懂经典）" width="800" height="800">
+  </dialog>
   <div id="toast" class="mp-toast" hidden role="status" aria-live="polite"></div>
   <script src="{{ asset_base }}/static/app.js?v={{ static_version }}"></script>
+  <script>
+    (function () {
+      var dialog = document.getElementById('mp-wechat-dialog');
+      if (!dialog) return;
+      document.querySelectorAll('[data-wechat-open]').forEach(function (button) {
+        button.addEventListener('click', function () { dialog.showModal(); });
+      });
+      document.querySelectorAll('[data-wechat-close]').forEach(function (button) {
+        button.addEventListener('click', function () { dialog.close(); });
+      });
+      dialog.addEventListener('click', function (event) {
+        if (event.target === dialog) dialog.close();
+      });
+    })();
+  </script>
   {% block extra_scripts %}{% endblock %}
 </body>
 </html>
