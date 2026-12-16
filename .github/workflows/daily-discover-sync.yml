@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   sync:
@@ -76,3 +77,9 @@ jobs:
             git commit -m "chore: daily site sync $(date -u +%Y-%m-%d)"
             git push
           fi
+
+      # GITHUB_TOKEN 的 push 不会触发 pages.yml，这里手动触发一次部署
+      - name: Trigger Pages deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main -R ${{ github.repository }}
