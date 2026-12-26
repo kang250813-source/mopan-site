@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#5b21b6" id="meta-theme-color">
+  <script>
+    (function () {
+      var themes = ['purple', 'ocean', 'rose', 'forest', 'amber', 'indigo'];
+      var saved = localStorage.getItem('mopan-theme');
+      if (saved && themes.indexOf(saved) >= 0) {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    })();
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N19F2GQR5S"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-N19F2GQR5S');
+  </script>
+  <meta name="public-site-url" content="https://www.mopan.lol">
+  <meta name="site-title" content="Mopan">
+  <title>Windows 远程控制 Mac：CorgiDesk 免安装，直连 macOS 屏幕共享 - Mopan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/mopan.css?v=1798273457">
+  
+</head>
+<body class="" data-locale="en" data-i18n="{&#34;collapse&#34;: &#34;Show less&#34;, &#34;copied&#34;: &#34;Copied&#34;, &#34;copied_paste&#34;: &#34;Copied \u2014 paste to send&#34;, &#34;copy_prompt&#34;: &#34;Copy the text from the dialog and paste it into AI&#34;, &#34;expand_more&#34;: &#34;Show more ({n})&#34;, &#34;games_bobing_award_duitang&#34;: &#34;Straight&#34;, &#34;games_bobing_award_erju&#34;: &#34;Two Raises&#34;, &#34;games_bobing_award_five_kind&#34;: &#34;Five of a Kind&#34;, &#34;games_bobing_award_five_red&#34;: &#34;Five Reds&#34;, &#34;games_bobing_award_four_red&#34;: &#34;Four Reds&#34;, &#34;games_bobing_award_golden&#34;: &#34;Golden Zhuangyuan&#34;, &#34;games_bobing_award_sanhong&#34;: &#34;Three Reds&#34;, &#34;games_bobing_award_sijin&#34;: &#34;Four Advance&#34;, &#34;games_bobing_award_six_black&#34;: &#34;Six Black&#34;, &#34;games_bobing_award_six_red&#34;: &#34;Six Reds&#34;, &#34;games_bobing_award_yixiu&#34;: &#34;One Show&#34;, &#34;games_bobing_miss&#34;: &#34;No prize&#34;, &#34;games_bobing_miss_turn&#34;: &#34;{name} \u2014 no prize&#34;, &#34;games_bobing_name_label&#34;: &#34;Player {n}&#34;, &#34;games_bobing_over&#34;: &#34;All prizes claimed \u2014 game over&#34;, &#34;games_bobing_player_default&#34;: &#34;Player {n}&#34;, &#34;games_bobing_prize_duitang&#34;: &#34;Straight&#34;, &#34;games_bobing_prize_erju&#34;: &#34;Two Raises&#34;, &#34;games_bobing_prize_sanhong&#34;: &#34;Three Reds&#34;, &#34;games_bobing_prize_sijin&#34;: &#34;Four Advance&#34;, &#34;games_bobing_prize_yixiu&#34;: &#34;One Show&#34;, &#34;games_bobing_prize_zhuangyuan&#34;: &#34;Zhuangyuan&#34;, &#34;games_bobing_roll&#34;: &#34;Roll&#34;, &#34;games_bobing_rolling&#34;: &#34;Rolling six dice\u2026&#34;, &#34;games_bobing_sold_out&#34;: &#34;{award} is gone&#34;, &#34;games_bobing_start&#34;: &#34;Pick players, then take turns rolling&#34;, &#34;games_bobing_win&#34;: &#34;{name} \u2014 {award}!&#34;, &#34;games_bobing_zhuangyuan_hold&#34;: &#34;{name} \u2014 {award} (pending)&#34;, &#34;games_bobing_zhuangyuan_win&#34;: &#34;{name} wins Zhuangyuan \u2014 {award}&#34;, &#34;games_bomb_again&#34;: &#34;Keep guessing \u2014 narrow the range&#34;, &#34;games_bomb_boom&#34;: &#34;Boom! The bomb was {n}&#34;, &#34;games_bomb_boom_short&#34;: &#34;Boom!&#34;, &#34;games_bomb_high&#34;: &#34;{n} \u2014 too high&#34;, &#34;games_bomb_invalid&#34;: &#34;Enter a number in range&#34;, &#34;games_bomb_low&#34;: &#34;{n} \u2014 too low&#34;, &#34;games_bomb_out&#34;: &#34;Stay between {low} and {high}&#34;, &#34;games_bomb_start&#34;: &#34;Guess a number \u2014 hit the bomb and you lose&#34;, &#34;games_chore_done&#34;: &#34;{who} \u2192 {chore}&#34;, &#34;games_chore_dup&#34;: &#34;Already added&#34;, &#34;games_chore_max&#34;: &#34;Max 10 items&#34;, &#34;games_chore_min_people&#34;: &#34;Keep at least 2 people&#34;, &#34;games_chore_min_tasks&#34;: &#34;Keep at least 2 chores&#34;, &#34;games_cleared&#34;: &#34;Out of moves&#34;, &#34;games_croc_lose&#34;: &#34;Player {n} got bitten!&#34;, &#34;games_croc_safe&#34;: &#34;Lucky round \u2014 no one got bitten&#34;, &#34;games_croc_turn&#34;: &#34;Player {n} \u2014 pick a tooth&#34;, &#34;games_dice_rolling&#34;: &#34;Rolling\u2026&#34;, &#34;games_dice_total&#34;: &#34;Total: {n}&#34;, &#34;games_finger_pick&#34;: &#34;Player {n} \u2014 your turn!&#34;, &#34;games_game_over&#34;: &#34;Game over&#34;, &#34;games_no_match&#34;: &#34;No match&#34;, &#34;games_open_pick&#34;: &#34;Open pick&#34;, &#34;games_perfect&#34;: &#34;Perfect!&#34;, &#34;games_site_open&#34;: &#34;Visit site&#34;, &#34;games_site_wheel_result_hint&#34;: &#34;A handy site worth bookmarking.&#34;, &#34;games_stack_start&#34;: &#34;Tap to start&#34;, &#34;games_stack_start_sub&#34;: &#34;Tap the board or button to drop&#34;, &#34;games_tictactoe_draw&#34;: &#34;Draw&#34;, &#34;games_tictactoe_start&#34;: &#34;X goes first&#34;, &#34;games_tictactoe_turn&#34;: &#34;{mark} to play&#34;, &#34;games_tictactoe_win&#34;: &#34;{mark} wins!&#34;, &#34;games_topic_ready&#34;: &#34;Tap to draw a topic card&#34;, &#34;games_who_default_task&#34;: &#34;do chores&#34;, &#34;no_share_url&#34;: &#34;Cannot get share link&#34;, &#34;prompt_copy&#34;: &#34;Select and copy the text below, then paste it into AI:&#34;, &#34;read_more&#34;: &#34;Read more \u2192&#34;, &#34;results&#34;: &#34;{n} results&#34;, &#34;search_load_error&#34;: &#34;The search index could not be loaded. Please try again later.&#34;, &#34;search_loading&#34;: &#34;Loading search index\u2026&#34;, &#34;search_more_results&#34;: &#34;Showing the first {n} results.&#34;, &#34;search_no_results&#34;: &#34;No matching content found.&#34;, &#34;search_start&#34;: &#34;Enter a keyword to search.&#34;, &#34;share&#34;: &#34;Share&#34;, &#34;share_copied_wechat&#34;: &#34;Page details copied. Paste them into AI.&#34;, &#34;share_failed&#34;: &#34;Copy failed \u2014 copy the page link manually&#34;, &#34;share_invoked&#34;: &#34;Page details copied&#34;, &#34;share_page&#34;: &#34;Page link&#34;, &#34;share_password&#34;: &#34;Access code&#34;, &#34;share_quark&#34;: &#34;Quark Drive&#34;, &#34;site_drama&#34;: &#34;Quark Drama&#34;, &#34;site_resource&#34;: &#34;Site Resource&#34;}">
+  <header class="mp-header">
+    <div class="mp-container mp-header-inner">
+      <a href="/en/" class="mp-brand">
+        <span class="mp-brand-mark" aria-hidden="true">魔</span>
+        <span class="mp-brand-text">
+          <strong>Mopan</strong>
+          <small>AI Tools · Learning Resources · Short Drama Index</small>
+        </span>
+      </a>
+      <div class="mp-header-actions">
+        <nav class="mp-theme" aria-label="Color theme">
+          <button type="button" class="mp-theme-btn" data-theme="purple" title="Purple" aria-label="Purple"></button>
+          <button type="button" class="mp-theme-btn" data-theme="ocean" title="Ocean" aria-label="Ocean"></button>
+          <button type="button" class="mp-theme-btn" data-theme="rose" title="Rose" aria-label="Rose"></button>
+          <button type="button" class="mp-theme-btn" data-theme="forest" title="Forest" aria-label="Forest"></button>
+          <button type="button" class="mp-theme-btn" data-theme="amber" title="Amber" aria-label="Amber"></button>
+          <button type="button" class="mp-theme-btn" data-theme="indigo" title="Indigo" aria-label="Indigo"></button>
+        </nav>
+        <nav class="mp-lang" aria-label="Language">
+          
+          <a href="/resource/22222.html" class="mp-lang-link" hreflang="zh" lang="zh">中文</a>
+          
+        </nav>
+        <nav class="mp-nav">
+
+
+<a href="/en/index.html" class="mp-nav-link">← Discover</a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="mp-main">
+    
+
+
+
+
+
+<article class="detail-page">
+  <div class="detail-info">
+    <div class="detail-resource-tags">
+      
+      
+      <span class="pill">Software &amp; Apps</span>
+      
+      
+
+<button
+  type="button"
+  class="pill pill-share js-share-page"
+  data-share-title="Windows 远程控制 Mac：CorgiDesk 免安装，直连 macOS 屏幕共享"
+  data-share-page="https://www.mopan.lol/en/resource/22222.html"
+  data-share-quark=""
+  data-share-password=""
+  data-share-github=""
+  data-share-kind="resource"
+  aria-label="Copy page details for AI"
+>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10M12 3 8.5 6.5M12 3l3.5 3.5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="js-share-label">Copy for AI</span>
+</button>
+    </div>
+    <h1>Windows 远程控制 Mac：CorgiDesk 免安装，直连 macOS 屏幕共享</h1>
+    
+    <p class="detail-meta">Published 2026-12-25</p>
+    
+  </div>
+
+  
+  <div class="article-body-wrap">
+    <div class="article-body">
+      
+      <p>想用 Windows 远程控制 Mac，又不想在两台电脑上都安装远程桌面软件，最近发现了一款挺实用的开源工具 <strong>CorgiDesk</strong>。</p>
+<p>CorgiDesk 是一款免安装的 Windows 远程桌面客户端，可以直连 macOS 自带的「屏幕共享」。Windows 端解压即用，Mac 端无需额外安装软件，两台电脑网络互通后，直接使用 Mac 本机账户登录即可。</p>
+<p>不用注册额外的账号，还支持 Windows 中文输入法、双向文件传输、剪贴板共享和快捷键映射。</p>
+<p>尤其适合同时拥有 Windows 电脑和 Mac mini 的用户，一套显示器和键鼠就能操作两台电脑，甚至不用给 Mac mini 单独接显示器。</p>
+<p><img decoding="async" style="width: 100%; height: auto;" src="https://raw.githubusercontent.com/chenhm26/CorgiDesk/main/docs/first-session.gif" alt="CorgiDesk 在 Windows 上远程控制 Mac，演示连接 macOS 屏幕共享及跨设备操作" title=""></p>
+<h2>Windows 远程控制 Mac，为什么不用安装被控端？</h2>
+<p>macOS 自带屏幕共享功能，开启后，其他电脑可以通过网络查看和操作 Mac 桌面，包括打开应用、编辑文档、管理文件等。</p>
+<p>两台 Mac 之间可以直接使用苹果自带的「屏幕共享」应用，但 Windows 自带的远程桌面连接使用 RDP 协议，无法直接连接 macOS 原生的屏幕共享服务。</p>
+<p>CorgiDesk 就是一个专门连接 macOS 屏幕共享的客户端。只要两台电脑网络互通，在 Windows 上输入 Mac 的 IP 地址、账户短用户名和登录密码，就可以远程操作 Mac，无需另外设置 VNC 控制密码。</p>
+<p>项目采用 GPL-2.0-or-later 协议开源，目前提供 Windows x64 便携版本，支持较新版本的 Windows 10 和 Windows 11，另外还有需要自行编译的 Linux x86_64 预览版。</p>
+<figure id="attachment_99361" aria-describedby="caption-attachment-99361" style="width: 1285px" class="wp-caption alignnone"><figcaption id="caption-attachment-99361" class="wp-caption-text">CorgiDesk 会话设置菜单。</figcaption></figure>
+<h2>如何使用 CorgiDesk 远程连接 Mac？</h2>
+<p>第一次使用建议先将 Windows 和 Mac 连接到同一个可信局域网，并保持 Mac 处于唤醒状态。</p>
+<h3>1. 开启 Mac 自带的屏幕共享</h3>
+<p>在 Mac 上依次打开「系统设置 → 通用 → 共享 → 屏幕共享」。</p>
+<p>点击屏幕共享右侧的信息按钮，开启屏幕共享，将「允许访问」设置为「仅这些用户」，添加需要远程登录的 Mac 账户。</p>
+<p>如果发现屏幕共享无法开启，可以检查一下是否已经启用了「远程管理」。根据<a href="https://support.apple.com/zh-cn/guide/mac-help/mh11848/mac" target="_blank" rel="noopener noreferrer">苹果官方说明</a>，这两项功能不能同时开启。</p>
+<figure id="attachment_99359" aria-describedby="caption-attachment-99359" style="width: 1480px" class="wp-caption alignnone"><figcaption id="caption-attachment-99359" class="wp-caption-text">CorgiDesk Mac 连接设置。</figcaption></figure>
+<h3>2. 获取 Mac 的 IP 地址和用户名</h3>
+<p>打开 Mac 的「系统设置 → 网络」，选择正在使用的 Wi-Fi 或以太网，进入「详细信息 → TCP/IP」，查看当前的 IPv4 地址。</p>
+<p>这里有一个容易填错的地方，远程登录需要使用 Mac 账户的短用户名，和登录界面显示的名字可能不同。</p>
+<figure id="attachment_99366" aria-describedby="caption-attachment-99366" style="width: 728px" class="wp-caption alignnone"><figcaption id="caption-attachment-99366" class="wp-caption-text">在 Mac 上查看 IP 地址和账户短用户名。</figcaption></figure>
+<p>按下 Command + 空格，搜索并打开「终端」，输入以下命令：</p>
+<pre><code>whoami</code></pre>
+<p>回车后显示的就是当前账户的短用户名，记下来，后面连接时需要用到。</p>
+<h3>3. 下载 Windows 客户端并连接 Mac</h3>
+<p>前往 <a href="https://github.com/chenhm26/CorgiDesk/releases" target="_blank" rel="noopener noreferrer">CorgiDesk Releases</a> 页面，下载 Windows x64 便携版 ZIP 压缩包，按照项目提供的<a href="https://github.com/chenhm26/CorgiDesk/blob/main/SIGNING.md" target="_blank" rel="noopener noreferrer">下载验证说明</a>核对文件，解压后运行 CorgiDesk.exe。</p>
+<p>目前 Windows 客户端尚未进行代码签名，首次运行可能触发 Microsoft Defender SmartScreen 提示。</p>
+<figure id="attachment_99365" aria-describedby="caption-attachment-99365" style="width: 2164px" class="wp-caption alignnone"><figcaption id="caption-attachment-99365" class="wp-caption-text">CorgiDesk Windows 客户端中文界面。</figcaption></figure>
+<p>同一局域网内，可以点击「查找附近的 Mac」自动搜索设备。如果没有搜索到，也可以手动填写连接信息。</p>
+<ul>
+<li><strong>连接地址：</strong>Mac 的 IP 地址或主机名。</li>
+<li><strong>端口：</strong>默认使用 5900。</li>
+<li><strong>用户名：</strong>通过 whoami 获取的账户短用户名。</li>
+<li><strong>密码：</strong>Mac 本机账户的登录密码。</li>
+</ul>
+<p>输入密码前可以先点击「测试连接」，检查目标地址是否有屏幕共享服务响应。测试通过并不能验证设备身份，还需要核对目标 Mac 的地址。</p>
+<p>通过附近设备列表选择的 Mac 默认开启「仅查看」模式，如果需要使用键盘和鼠标操作 Mac，记得取消勾选。</p>
+<h2>支持 Windows 中文输入法和 Mac 快捷键映射</h2>
+<p>CorgiDesk 默认将 Windows 键盘左侧的 Ctrl 映射为 Mac 的 Command 键，右侧 Ctrl 仍然保留 Control 功能。平时习惯使用的 Ctrl + C、Ctrl + V、Ctrl + S 等快捷键可以继续使用。</p>
+<p>中文输入方面，默认使用 Mac 端的输入法，也可以在「会话设置 → 输入法」中切换为 Windows 输入法。</p>
+<p>切换后，就可以在 Windows 上使用自己熟悉的输入法完成中文选词，再将确认的文字发送到远程 Mac。</p>
+<p>如果有多台 Mac，可以通过 F12 新建标签页，使用 Ctrl + Tab 在不同的远程桌面之间切换。</p>
+<figure id="attachment_99352" aria-describedby="caption-attachment-99352" style="width: 1578px" class="wp-caption alignnone"><figcaption id="caption-attachment-99352" class="wp-caption-text">CorgiDesk 中文输入法与键盘映射设置。</figcaption></figure>
+<h2>Windows 和 Mac 之间如何复制文字、传输文件？</h2>
+<p>比如在 Windows 上复制了一段代码，想粘贴到 Mac 的编辑器里面，或者在 Mac 上处理完一个文件，需要传回 Windows，都可以通过 CorgiDesk 完成。</p>
+<p>不过剪贴板和文件共享默认处于关闭状态，需要在当前连接中手动授权。</p>
+<ol>
+<li>打开客户端顶部的「传输」菜单。</li>
+<li>进入「共享设置」。</li>
+<li>开启剪贴板和文件共享功能。</li>
+<li>点击应用，保存当前设置。</li>
+</ol>
+<figure id="attachment_99354" aria-describedby="caption-attachment-99354" style="width: 726px" class="wp-caption alignnone"><figcaption id="caption-attachment-99354" class="wp-caption-text">CorgiDesk 剪贴板和文件共享设置。</figcaption></figure>
+<p>开启后，在 Windows 复制文字，切换到 Mac 文档中按左侧 Ctrl + V 即可粘贴。</p>
+<p>反过来，在 Mac 的访达（Finder）中选中文件，按左侧 Ctrl + C，等待文件准备完成，再到 Windows 文件夹中按 Ctrl + V 粘贴。</p>
+<figure id="attachment_99358" aria-describedby="caption-attachment-99358" style="width: 757px" class="wp-caption alignnone"><figcaption id="caption-attachment-99358" class="wp-caption-text">CorgiDesk 文件传输管理器中文界面。</figcaption></figure>
+<p>也可以通过「传输 → 文件管理器」批量发送或接收文件及文件夹，使用前需要关闭仅查看模式。</p>
+<p>根据<a href="https://github.com/chenhm26/CorgiDesk/blob/main/USER_GUIDE.md" target="_blank" rel="noopener noreferrer">官方使用手册</a>，目前文件传输有以下限制：</p>
+<ul>
+<li>单个文件需要小于 4 GiB。</li>
+<li>每批最多选择 256 个顶层项目。</li>
+<li>暂不保留文件权限和扩展属性。</li>
+<li>暂不支持直接从 Mac 拖出文件。</li>
+</ul>
+<p>剪贴板共享也不会在后台持续同步所有文字。涉及密码、API Key 等敏感信息时，建议避免使用跨设备剪贴板传递。</p>
+<h2>标准模式和高性能模式有什么区别？</h2>
+<p><strong>标准模式</strong>共享 Mac 当前桌面，适合日常办公、管理文件、编写代码等场景，仅支持 TCP 转发的网络也可以使用。</p>
+<p><strong>高性能模式（预览）</strong>使用虚拟显示器，支持传输 Mac 系统声音，需要双向 UDP 网络连接。使用期间 Mac 实体显示器可能暂时黑屏，如果有人正在操作这台 Mac，建议提前确认。</p>
+<p>高性能模式建议使用搭载 Apple 芯片、运行 macOS 14 或更新版本的 Mac。第一次连接可以先使用标准模式，确认各项功能正常后再尝试高性能模式。</p>
+<figure id="attachment_99363" aria-describedby="caption-attachment-99363" style="width: 403px" class="wp-caption alignnone"><figcaption id="caption-attachment-99363" class="wp-caption-text">CorgiDesk 标准模式与高性能模式。</figcaption></figure>
+<p>根据开发者公布的<a href="https://github.com/chenhm26/CorgiDesk/blob/c0533af82371c49bc7fa3cfe2ae6a551e4f7ad77/COMPATIBILITY.md" target="_blank" rel="noopener noreferrer">兼容性测试记录</a>，在 Windows 10 和运行 macOS 27.3 的 M6 Mac mini 之间，通过有线局域网使用 1080p 标准均衡模式，v0.14.0-beta.9 的一个预览构建连续建立了 20 次会话，最慢一次耗时 1.794 秒便可操作桌面。</p>
+<p>这里统计的是从建立连接到可以操作桌面的时间，并非鼠标、键盘的输入延迟。实际表现还会受到网络环境和设备配置影响。</p>
+<h2>CorgiDesk 可以在外网远程控制 Mac 吗？</h2>
+<p>如果 Mac 放在家里，人在公司或者出差途中，也可以通过具备网络互通条件的 VPN 访问 Mac。</p>
+<p>CorgiDesk 本身不提供公网中继服务，需要自行解决两台设备之间的网络连接问题。</p>
+<p>已经使用 Tailscale 等组网工具的用户，可以在 Windows 和 Mac 加入同一个虚拟网络、访问权限允许的情况下，尝试使用 Mac 的虚拟网络 IP 地址连接。</p>
+<p>这种情况下，Mac 端可能需要额外安装 VPN 客户端。</p>
+<p><strong>不建议直接将 Mac 的 5900 端口开放到公网。</strong>出门在外需要远程控制家里的 Mac，可以通过 Tailscale 等工具组网后再连接。</p>
+<p>CorgiDesk 虽然支持远程桌面加密，但目前无法验证对方设备的身份。即使「测试连接」显示成功，也不代表连接的就是自己的 Mac，因此输入登录密码前，记得核对 IP 地址。</p>
+<h2>使用 CorgiDesk 前需要注意的几个问题</h2>
+<p>CorgiDesk 目前仍处于 Beta 阶段，主要在 M6 Mac mini 上进行测试，对其他 Mac 机型和 macOS 版本的兼容性还需要进一步完善。</p>
+<p>如果准备长期远程管理无人值守的 Mac mini，建议先在能够现场操作设备的情况下，测试睡眠唤醒、断线重连和锁屏等功能。</p>
+<h3>断开远程连接后注意锁屏状态</h3>
+<p>即使断开连接前已经锁屏，结束屏幕共享后，Mac 仍有可能恢复到未锁定状态。如果设备放在办公室等多人可以接触的地方，记得确认是否已经锁屏。</p>
+<h3>跨网络传输文件需要谨慎</h3>
+<p>在一次跨网络传输测试中，运行 macOS 27.2.1 的 Mac 在回传约 109 MB 的文件夹时出现内核崩溃并异常重启，具体原因尚未确定。不过，在局域网环境下，相近大小的文件夹顺利完成了双向传输和完整性校验。</p>
+<p>建议首次使用时先传输几个小文件，重要资料保留原件，尤其是远程操作无人值守的 Mac 时。</p>
+<h2>CorgiDesk 和其他远程桌面工具怎么选？</h2>
+<p>之前介绍过一款只有 0.5 MB 的开源远程桌面工具 TailRemote，搭配 Tailscale 就可以通过浏览器远程控制电脑。</p>
+<p>CorgiDesk 则更适合使用 Windows 电脑操作 Mac 的用户，尤其是已经开启屏幕共享的 Mac mini 和 Mac Studio。</p>
+<table>
+<thead>
+<tr>
+<th>远程桌面工具</th>
+<th>主要特点</th>
+<th>适合场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CorgiDesk</td>
+<td>直连 macOS 屏幕共享，支持中文输入和文件互传</td>
+<td>Windows 远程控制 Mac</td>
+</tr>
+<tr>
+<td>macOS 屏幕共享</td>
+<td>苹果系统自带，无需额外安装</td>
+<td>两台 Mac 之间远程操作</td>
+</tr>
+<tr>
+<td>兼容的 VNC 客户端</td>
+<td>部分客户端需要单独配置 VNC 密码</td>
+<td>基础远程桌面操作</td>
+</tr>
+<tr>
+<td>RealVNC Viewer v8</td>
+<td>配合 RealVNC Server 使用</td>
+<td>已部署 RealVNC 的设备</td>
+</tr>
+<tr>
+<td>RustDesk</td>
+<td>跨平台远程控制，支持自建服务</td>
+<td>多平台远程办公和远程协助</td>
+</tr>
+<tr>
+<td>TailRemote</td>
+<td>浏览器访问，搭配 Tailscale 使用</td>
+<td>手机、平板远程控制电脑</td>
+</tr>
+</tbody>
+</table>
+<p>部分 VNC 客户端也可以连接 macOS 自带的屏幕共享，但可能需要在 Mac 上另外设置 VNC 控制密码。CorgiDesk 可以直接使用 Mac 本机账户登录，同时针对 Windows 键盘、中文输入法、剪贴板和文件传输做了适配。</p>
+<p>需要注意，RealVNC Viewer v8 已经<a href="https://help.realvnc.com/hc/en-us/articles/26447190609181-Insecure-Connection-error-when-using-RealVNC-Connect-v8" target="_blank" rel="noopener noreferrer">停止支持第三方 VNC 服务</a>。如果 Mac 上只开启了系统自带的屏幕共享，选择客户端时要留意具体版本的兼容性。</p>
+<p>如果经常需要远程协助其他人，或者同时管理 Windows、Mac 和 Linux 设备，RustDesk 等跨平台远程桌面工具会更合适。</p>
+<h2>常见问题</h2>
+<h3>Windows 自带的远程桌面可以直接连接 Mac 吗？</h3>
+<p>不能直接连接 macOS 原生屏幕共享。Windows 自带的远程桌面连接（mstsc）使用 RDP 协议，而 Mac 的屏幕共享支持 VNC 相关连接方式。可以使用 CorgiDesk 或兼容的 VNC 客户端访问 Mac。</p>
+<h3>Mac mini 不接显示器可以远程控制吗？</h3>
+<p>可以。CorgiDesk 官方将无显示器的 Mac mini 列为使用场景之一。需要提前完成系统初始化、网络连接和屏幕共享设置，同时确保 Mac 处于可以远程连接的状态。</p>
+<h3>CorgiDesk 会保存 Mac 登录密码吗？</h3>
+<p>CorgiDesk <a href="https://github.com/chenhm26/CorgiDesk/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">不保存 Mac 登录密码</a>。连接地址和用户名默认也不记录，只有主动勾选后才会加密保存在 Windows 本机。</p>
+<h3>为什么连接 Mac 后只能查看屏幕，不能操作？</h3>
+<p>检查连接页面是否开启了「View only（仅查看）」模式。通过附近设备列表选择 Mac 时，默认会启用该模式。取消勾选后重新连接，同时确认当前账户具备屏幕共享访问权限。</p>
+<h3>CorgiDesk 搜索不到 Mac 怎么办？</h3>
+<p>先检查 Mac 是否处于睡眠状态、屏幕共享是否开启，以及两台电脑是否能够互相访问。访客 Wi-Fi、不同网段或部分 VPN 环境可能影响设备自动发现，可以改为手动输入 Mac 的 IP 地址或主机名，再点击测试连接。</p>
+<h2>CorgiDesk 下载与项目地址</h2>
+<ul>
+<li>GitHub：<a href="https://github.com/chenhm26/CorgiDesk" target="_blank" rel="noopener noreferrer">CorgiDesk 开源项目</a></li>
+<li>软件下载：<a href="https://github.com/chenhm26/CorgiDesk/releases" target="_blank" rel="noopener noreferrer">CorgiDesk Windows 便携版</a></li>
+<li>配置教程：<a href="https://github.com/chenhm26/CorgiDesk/blob/main/MAC_SETUP.md" target="_blank" rel="noopener noreferrer">Mac 屏幕共享设置指南</a></li>
+<li>使用教程：<a href="https://github.com/chenhm26/CorgiDesk/blob/main/USER_GUIDE.md" target="_blank" rel="noopener noreferrer">CorgiDesk 中文使用手册</a></li>
+<li>兼容性与已知问题：<a href="https://github.com/chenhm26/CorgiDesk/blob/main/COMPATIBILITY.md" target="_blank" rel="noopener noreferrer">官方测试记录</a></li>
+</ul>
+    </div>
+    
+<aside class="mp-source-stamp" aria-label="Content source">
+  <p class="mp-source-stamp-main">
+    Curated on <strong>Mopan</strong> · mopan.lol
+    <a href="https://www.mopan.lol/" class="mp-source-stamp-link" rel="home">www.mopan.lol</a>
+  </p>
+  <p class="mp-source-stamp-note">Feel free to share — please keep the source link</p>
+</aside>
+  </div>
+  
+
+  
+
+  
+
+  
+  <div class="cta-panel cta-panel--share-only">
+    <h2 class="cta-heading">Share this page</h2>
+    <div class="cta-actions">
+      <button
+  type="button"
+  class="btn btn-share btn-xl js-share-page"
+  data-share-title="Windows 远程控制 Mac：CorgiDesk 免安装，直连 macOS 屏幕共享"
+  data-share-page="https://www.mopan.lol/en/resource/22222.html"
+  data-share-quark=""
+  data-share-password=""
+  data-share-github=""
+  data-share-kind="resource"
+>
+  <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M12 3v10M12 3 8.5 6.5M12 3l3.5 3.5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="js-share-label">Share with AI</span>
+</button>
+    </div>
+  </div>
+  
+</article>
+
+
+<section class="related-section">
+  <h2>Related</h2>
+  <div class="drama-grid drama-grid--compact">
+    
+    <a href="/en/resource/11.html" class="drama-card">FotoShelf 拾影匣：将 iPhone 和 iCloud 照片备份到电脑，支持自动去重</a>
+    
+    <a href="/en/resource/68.html" class="drama-card">WinShun：开源 Windows 文件搜索工具，支持拼音搜索和文档全文检索</a>
+    
+    <a href="/en/resource/77.html" class="drama-card">TailRemote：仅 0.5 MB 的开源远程桌面，浏览器就能控制电脑</a>
+    
+    <a href="/en/resource/79.html" class="drama-card">Egron：开源 Mac 应用防火墙，Little Snitch 替代方案</a>
+    
+    <a href="/en/resource/109.html" class="drama-card">多域名邮箱怎么选？Plainmail 每月 $5 管 50 个域名</a>
+    
+  </div>
+</section>
+
+
+
+  </main>
+
+  <footer class="mp-footer">
+    <div class="mp-container">
+      <p>Mopan · AI Tools · Learning Resources · Short Drama Index</p>
+      <p class="mp-footer-site"><a href="https://www.mopan.lol/" rel="home">www.mopan.lol</a> · Resource index — please credit the source</p>
+      <p class="mp-footer-visits" id="busuanzi_container_site_uv">累计访客 <strong id="busuanzi_value_site_uv">…</strong> 人 · 浏览 <strong id="busuanzi_value_site_pv">…</strong> 次</p>
+      <p class="mp-footer-promo"><a href="/en/promo/quark/" data-promo-entry="footer">Quark Drive free resources →</a></p>
+      <p class="mp-footer-games"><a href="/en/game/">Mopan Mini Games →</a></p>
+    </div>
+  </footer>
+  <button class="mp-wechat-float" type="button" data-wechat-open aria-haspopup="dialog" aria-controls="mp-wechat-dialog">微信</button>
+  <dialog class="mp-wechat-dialog" id="mp-wechat-dialog" aria-labelledby="mp-wechat-title">
+    <button class="mp-wechat-close" type="button" data-wechat-close aria-label="关闭">×</button>
+    <p class="mp-wechat-kicker">资源交流 · 合作联系</p>
+    <h2 id="mp-wechat-title">扫码添加微信</h2>
+    <p>微信号：乘风（小怪不懂经典）</p>
+    <img src="/static/wechat-qr.png" alt="微信二维码：乘风（小怪不懂经典）" width="800" height="800">
+  </dialog>
+  <div id="toast" class="mp-toast" hidden role="status" aria-live="polite"></div>
+  <script src="/static/app.js?v=1798273457"></script>
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+  <script>
+    (function () {
+      var dialog = document.getElementById('mp-wechat-dialog');
+      if (!dialog) return;
+      document.querySelectorAll('[data-wechat-open]').forEach(function (button) {
+        button.addEventListener('click', function () { dialog.showModal(); });
+      });
+      document.querySelectorAll('[data-wechat-close]').forEach(function (button) {
+        button.addEventListener('click', function () { dialog.close(); });
+      });
+      dialog.addEventListener('click', function (event) {
+        if (event.target === dialog) dialog.close();
+      });
+    })();
+  </script>
+  
+</body>
+</html>
